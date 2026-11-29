@@ -304,7 +304,7 @@ h1 em,h2 em,h3 em{font-weight:300}
 <body>
 
 <nav>
-  <a class="logo" href="index.html">hossein-arabkhaburi.fr(v22)</a>
+  <a class="logo" href="index.html">hossein-arabkhaburi.fr(v23)</a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
   <ul class="site-menu" id="site-menu">
     <li><a href="index.html">Accueil</a></li>
@@ -393,7 +393,13 @@ h1 em,h2 em,h3 em{font-weight:300}
   }
   ensureLoaded(0);
 
+  // Lien direct vers une page : portfolio.html#page-6
+  var m = /^#page-(\d+)$/.exec(location.hash);
+  var startPage = m ? Math.min(Math.max(parseInt(m[1], 10), 1), TOTAL) - 1 : 0;
+  ensureLoaded(startPage);
+
   var pageFlip = new St.PageFlip(book, {
+    startPage: startPage,
     width: 800,
     height: 565,
     size: 'stretch',
